@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu App Mobile</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <!-- Navbar Pills -->
+    <nav class="navbar">
+        <ul class="nav-pills">
+            <li class="nav-pill">
+                <button onclick="showTab('home')" id="home-btn" class="active">
+                    🏠 Home
+                    <div class="tooltip">Página inicial</div>
+                </button>
+            </li>
+            <li class="nav-pill">
+                <button onclick="showTab('noticias')" id="noticias-btn">
+                    📰 News
+                    <div class="tooltip">Últimas notícias</div>
+                </button>
+            </li>
+            <li class="nav-pill">
+                <button onclick="showTab('fotos')" id="fotos-btn">
+                    📸 Fotos
+                    <div class="tooltip">Galeria de fotos</div>
+                </button>
+            </li>
+            <li class="nav-pill">
+                <button onclick="showTab('perfil')" id="perfil-btn">
+                    👤 Perfil
+                    <div class="tooltip">Meu perfil</div>
+                </button>
+            </li>
+            <li class="nav-pill">
+                <button onclick="showTab('config')" id="config-btn">
+                    ⚙️ Config
+                    <div class="tooltip">Configurações</div>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Conteúdo -->
+    <div class="content">
+        <!-- Home -->
+        <div id="home" class="tab-content active">
+            <div class="spinner" id="spinner-home"></div>
+            <div id="content-home" style="display: none;">
+                <div class="card">
+                    <h2>Bem-vindo! 👋</h2>
+                    <p>Este é meu app mobile simples com navegação por pills. Aqui você encontra diferentes seções organizadas de forma fácil de usar.</p>
+                </div>
+                
+                <div class="card">
+                    <h2>Últimas Atividades</h2>
+                    <ul class="item-list">
+                        <li>✅ App criado com sucesso</li>
+                        <li>🎨 Design mobile responsivo</li>
+                        <li>🔔 Sistema de notificações</li>
+                        <li>⏰ Timer automático implementado</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notícias -->
+        <div id="noticias" class="tab-content">
+            <div class="spinner" id="spinner-noticias"></div>
+            <div id="content-noticias" style="display: none;">
+                <div class="card">
+                    <h2>📰 Notícias do Dia</h2>
+                    <p><strong>Tecnologia:</strong> Novos frameworks JavaScript estão revolucionando o desenvolvimento web.</p>
+                </div>
+                
+                <div class="card">
+                    <h2>⚽ Esportes</h2>
+                    <p><strong>Futebol:</strong> Campeonato brasileiro entra em sua fase mais emocionante.</p>
+                </div>
+                
+                <div class="card">
+                    <h2>🌡️ Clima</h2>
+                    <p><strong>São Paulo:</strong> Dia ensolarado com temperatura de 25°C. Ideal para atividades ao ar livre!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fotos -->
+        <div id="fotos" class="tab-content">
+            <div class="spinner" id="spinner-fotos"></div>
+            <div id="content-fotos" style="display: none;">
+                <div class="card">
+                    <h2>📸 Minha Galeria</h2>
+                    <div class="gallery">
+                        <div class="gallery-item">🏖️</div>
+                        <div class="gallery-item">🏔️</div>
+                        <div class="gallery-item">🌅</div>
+                        <div class="gallery-item">🎭</div>
+                        <div class="gallery-item">🍕</div>
+                        <div class="gallery-item">🎵</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Perfil -->
+        <div id="perfil" class="tab-content">
+            <div class="spinner" id="spinner-perfil"></div>
+            <div id="content-perfil" style="display: none;">
+                <div class="card profile">
+                    <div class="avatar">👨‍💻</div>
+                    <h2>João Silva</h2>
+                    <p>Desenvolvedor Frontend</p>
+                    <p>📧 joao@email.com</p>
+                    <p>📱 (11) 99999-9999</p>
+                </div>
+                
+                <div class="card">
+                    <h2>🎯 Interesses</h2>
+                    <ul class="item-list">
+                        <li>💻 Desenvolvimento Web</li>
+                        <li>📱 Apps Mobile</li>
+                        <li>🎮 Games</li>
+                        <li>📚 Leitura</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Configurações -->
+        <div id="config" class="tab-content">
+            <div class="spinner" id="spinner-config"></div>
+            <div id="content-config" style="display: none;">
+                <div class="card">
+                    <h2>⚙️ Configurações</h2>
+                    
+                    <div class="setting-item">
+                        <span>🔔 Notificações</span>
+                        <div class="toggle active" onclick="toggleSetting(this)"></div>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <span>🌙 Modo Escuro</span>
+                        <div class="toggle" onclick="toggleSetting(this)"></div>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <span>📍 Localização</span>
+                        <div class="toggle active" onclick="toggleSetting(this)"></div>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <span>🔊 Som</span>
+                        <div class="toggle active" onclick="toggleSetting(this)"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+</body>
+</html>
